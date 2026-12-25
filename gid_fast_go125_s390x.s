@@ -1,4 +1,4 @@
-//go:build s390x && !llgo && go1.25
+//go:build s390x && !llgo && go1.25 && !go1.28
 
 #include "textflag.h"
 

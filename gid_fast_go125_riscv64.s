@@ -1,4 +1,4 @@
-//go:build riscv64 && !llgo && go1.25
+//go:build riscv64 && !llgo && go1.25 && !go1.28
 
 #include "textflag.h"
 

@@ -1,4 +1,4 @@
-//go:build (ppc64 || ppc64le) && !llgo && go1.25
+//go:build (ppc64 || ppc64le) && !llgo && go1.25 && !go1.28
 
 #include "textflag.h"
 
