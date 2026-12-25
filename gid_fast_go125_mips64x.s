@@ -1,4 +1,4 @@
-//go:build (mips64 || mips64le) && !llgo && go1.25
+//go:build (mips64 || mips64le) && !llgo && go1.25 && !go1.28
 
 #include "textflag.h"
 
