@@ -2,7 +2,7 @@
 #include "textflag.h"
 
 TEXT ·fastGet(SB), NOSPLIT, $0-8
-	MV S0, T0
-	LD T0, 160(T0)
-	SD T0, ret+0(FP)
+	MOV	g, X5
+	MOV	160(X5), X5
+	MOV	X5, ret+0(FP)
 	RET
