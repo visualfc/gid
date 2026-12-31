@@ -50,3 +50,18 @@ jobs:
             wasm_exec="$(go env GOROOT)/misc/wasm/go_js_wasm_exec"
           fi
           GOOS=js GOARCH=wasm go test -exec="$wasm_exec" -v ./...
+
+      - name: Test-wasm-stackswitch
+        if: ${{ matrix.os == 'ubuntu-latest' && matrix.go-version == '1.28.0-rc.1' }}
+        shell: bash
+        env:
+          GOOS: wasip1
+          GOARCH: wasm
+          GOWASM: stackswitch
+          GOWASMRUNTIME: wasmtime
+        run: |
+          set -euo pipefail
+          curl -fsSL https://wasmtime.dev/install.sh | bash
+          export PATH="$HOME/.wasmtime/bin:$PATH"
+          wasmtime --version
+          go test -exec="$(go env GOROOT)/lib/wasm/go_wasip1_wasm_exec" -v ./...
